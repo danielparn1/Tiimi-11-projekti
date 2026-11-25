@@ -17,4 +17,7 @@ def rekisterointi():
         #Verrataan käyttäjän antamia salasanoja toisiinsa:
         if salasana!=salasana2:
             #Jos salasanat ei täsmää, käyttäjä saa virheilmoituksen:
-            return render_template('rekisterointi.html', kayttajatunnus=kayttajatunnus)
+            return render_template('rekisterointi.html', 
+            kayttajatunnus=kayttajatunnus,
+            virhe="Salasanat eivät täsmää!")
+        
