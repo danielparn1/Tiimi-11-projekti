@@ -1,8 +1,8 @@
 #Tuodaan Flask-kirjastot:
 from flask import Flask, request, render_template
 
-#Luodaan Flask-sovellus:
-app=Flask(__name__)
+#Luodaan Flask-sovellus ja annetaan sille toimiva kansiorakenne:
+app=Flask(__name__, template_folder=".", static_folder="css", static_url_path="/css")
 
 #Määritellään Flask-reitti oikealle sivulle:
 @app.route('/rekisterointi', methods=['GET', 'POST'])
@@ -20,4 +20,9 @@ def rekisterointi():
             return render_template('rekisterointi.html', 
             kayttajatunnus=kayttajatunnus,
             virhe="Salasanat eivät täsmää!")
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
         
