@@ -9,6 +9,11 @@
 <body>
   <header>
     <p class="logo">Vire</p>
+
+    <button class="teema-nappi" onclick="vaihdaTeema()">
+  Tumma teema
+</button>
+
     <a href="kirjaudu.html">Kirjaudu</a>
   </header>
 
@@ -46,6 +51,24 @@
     </div>
   </main>
 
+  <script>
+function vaihdaTeema() {
+  document.body.classList.toggle("dark-theme");
+
+  const tumma = document.body.classList.contains("dark-theme");
+
+  localStorage.setItem("teema", tumma ? "tumma" : "vaalea");
+
+  document.querySelector(".teema-nappi").textContent =
+    tumma ? "Vaalea teema" : "Tumma teema";
+}
+
+// Tarkistetaan tallennettu teema sivun avautuessa
+if (localStorage.getItem("teema") === "tumma") {
+  document.body.classList.add("dark-theme");
+  document.querySelector(".teema-nappi").textContent = "Vaalea teema";
+}
+</script>
 
 </body>
 </html>
