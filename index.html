@@ -9,6 +9,11 @@
 <body>
   <header>
     <p class="logo">Vire</p>
+
+    <button class="teema-nappi" onclick="vaihdaTeema()">
+  Tumma teema
+</button>
+
     <a href="kirjaudu.html">Kirjaudu</a>
   </header>
 
@@ -16,7 +21,7 @@
     <div class="esittely">
       <p class="pieni-vihrea">OMA HYVINVOINTI</p>
      
-      <h1>Vire on helppokäyttöinen treenipäiväkirja, johon kirjaat treenisi nopeasti puhelimella tai tietokoneella</h1>
+      <h1>Vire on treenipäiväkirja, johon kirjaat treenisi nopeasti ja helposti</h1>
 
       <a href="kirjaudu.html" class="nappi">Kirjaudu sisään</a>
       <a href="rekisterointi.html" class="nappi tumma-nappi">Luo tunnus</a>
@@ -35,17 +40,35 @@
     </div>
 
     <div class="kortti">
-      <h3>Tiedot pysyvät omina</h3>
-      <p class="harmaa">Vain sinä näet omat treenisi. Salasanat tallennetaan turvallisesti.</p>
+      <h3>Tietosi pysyvät vain sinulla</h3>
+      <p class="harmaa">Kukaan muu ei näe treenejäsi.</p>
     </div>
 
     <div class="kortti tumma">
       <h3>Aloita jo tänään</h3>
-      <p>Tunnuksen luominen on ilmaista ja vie alle minuutin.</p>
+      <p>Tunnuksen luominen on ilmaista ja vie vain hetken.</p>
       <a href="rekisterointi.html" class="nappi">Luo tunnus</a>
     </div>
   </main>
 
+  <script>
+function vaihdaTeema() {
+  document.body.classList.toggle("dark-theme");
+
+  const tumma = document.body.classList.contains("dark-theme");
+
+  localStorage.setItem("teema", tumma ? "tumma" : "vaalea");
+
+  document.querySelector(".teema-nappi").textContent =
+    tumma ? "Vaalea teema" : "Tumma teema";
+}
+
+// Tarkistetaan tallennettu teema sivun avautuessa
+if (localStorage.getItem("teema") === "tumma") {
+  document.body.classList.add("dark-theme");
+  document.querySelector(".teema-nappi").textContent = "Vaalea teema";
+}
+</script>
 
 </body>
 </html>
