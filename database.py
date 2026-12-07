@@ -22,6 +22,44 @@ def create_database():
     conn.commit()
     conn.close()
 
+#Funktio käyttäjätietojen tallentamiseen
+def save_user(username, email, password):
+    password_hash = bcrypt.hashpw(
+        password.encode("utf-8"),
+        bcrypt.gensalt()
+    )
+    conn = sqlite3.connect(DATABASE)
+    try:
+        conn.execute(
+            "INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)",
+            (username, email, password_hash)
+        )
+        conn.commit()
+        return True
+    except sqlite3.IntegrityError:
+        return False
+    finally:
+        conn.close()
+
+#Käyttäjätunnuksen ja salasanan tarkistaminen
+def check_user(username, password):
+    conn = sqlite3.connect(DATABASE)
+    try:
+        cursor = conn.execute(
+            "SELECT * FROM users WHERE username = ?", (username,)
+        )
+        user = cursor.fetchone()
+        if user is not None:
+            password_hash = user[3]
+            if bcrypt.checkpw(password.encode("utf-8"), password_hash):
+                return user[0]
+            else:
+                return None
+        else:
+            return None
+    finally:
+        conn.close()
+
 
 # Rekisteröinti
 def register():
