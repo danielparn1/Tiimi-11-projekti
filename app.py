@@ -56,14 +56,14 @@ def kirjautuminen():
             virhe = True)
         else:
             session["user_id"] = onnistui
-            return redirect(url_for('treenin_lisaaminen'))
+            return redirect(url_for('etusivulle'))
 
-@app.route('/treenin_lisays', methods = ['GET', 'POST'])
-def treenin_lisaaminen():
+@app.route('/index', methods = ['GET'])
+def etusivulle():
     if "user_id" not in session:
         return redirect(url_for('kirjautuminen'))
     if request.method == 'GET':
-        return render_template
+        return render_template('index.html')
 
 
 
