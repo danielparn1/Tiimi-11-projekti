@@ -12,7 +12,7 @@
     <h1>Luo tunnus</h1>
     <p class="harmaa">Aloita treenien kirjaaminen.</p>
 
-    <form action="etusivu.html" method="get">
+    <form action="/rekisterointi" method="post">
       <label for="kayttajatunnus">Käyttäjätunnus</label>
       <input type="text" id="kayttajatunnus" name="kayttajatunnus" required>
 
@@ -24,12 +24,19 @@
 
       <label for="salasana2">Salasana uudelleen</label>
       <input type="password" id="salasana2" name="salasana2" minlength="8" required>
-      <p class="virhe">{{virhe}}</p>
+      
+      {% if virhe %}
+        <p class="virhe">{{virhe}}</p>
+      {% endif %}
+
+      {% if onnistuminen %}
+        <p class="onnistui">Käyttäjätunnus luotu! Voit nyt <a href="/kirjaudu">kirjautua sisään.</a></p>
+      {% endif %}
 
       <button type="submit" class="nappi">Luo tunnus</button>
     </form>
 
-    <p>Onko sinulla jo tunnus? <a href="kirjaudu.html">Kirjaudu</a></p>
+    <p>Onko sinulla jo tunnus? <a href="/kirjaudu">Kirjaudu</a></p>
   </main>
 </body>
 </html>

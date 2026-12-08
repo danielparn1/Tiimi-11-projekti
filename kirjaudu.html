@@ -12,17 +12,21 @@
     <h1>Kirjaudu sisään</h1>
     <p class="harmaa">Pieniä tekoja. Vahvempi sinä.</p>
 
-    <form action="index.html" method="post">
+    <form action="/kirjaudu" method="post">
       <label for="kayttajatunnus">Käyttäjätunnus</label>
       <input type="text" id="kayttajatunnus" name="kayttajatunnus" required>
 
       <label for="salasana">Salasana</label>
       <input type="password" id="salasana" name="salasana" required>
 
+      {% if virhe %}
+        <p class="virhe">Salasana tai käyttäjätunnus väärin!</p>
+      {% endif %}
+
       <button type="submit" class="nappi">Kirjaudu</button>
     </form>
 
-    <p>Ei vielä tunnusta? <a href="rekisterointi.html">Rekisteröidy</a></p>
+    <p>Ei vielä tunnusta? <a href="/rekisterointi">Rekisteröidy</a></p>
   </main>
   <script>
   // Säilytetään käyttäjän valitsema teema
