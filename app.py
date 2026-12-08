@@ -56,9 +56,9 @@ def kirjautuminen():
             virhe = True)
         else:
             session["user_id"] = onnistui
-            return redirect(url_for('/index.html'))
+            return redirect(url_for('etusivulle'))
 
-@app.route('/index', method = ['GET'])
+@app.route('/index', methods = ['GET'])
 def etusivulle():
     if "user_id" not in session:
         return redirect(url_for('kirjautuminen'))
