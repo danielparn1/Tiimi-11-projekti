@@ -8,6 +8,37 @@
   --harmaa: #6b7568;
 }
 
+/* TUMMA TEEMA */
+
+body.dark-theme {
+  --tausta: #121a15;
+  --kortti: #1e2a22;
+  --vaalea: #29382d;
+  --tumma: #a5c98a;
+  --lime: #b9df78;
+  --teksti: #e8eee5;
+  --harmaa: #a0ada0;
+  --reuna: #435447;
+  --virhe: #ff8585;
+}
+
+/* TEEMAN VAIHTONAPPI */
+
+.teema-nappi {
+  background-color: var(--vaalea);
+  color: var(--teksti);
+  border: 1px solid var(--reuna);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.teema-nappi:hover {
+  opacity: 0.8;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -43,6 +74,15 @@ a {
 
 .harmaa {
   color: var(--harmaa);
+}
+
+.virhe {
+  color: red;
+  font-weight: bold;
+}
+
+.onnistui {
+  font-weight: bold;
 }
 
 .pieni {
@@ -302,4 +342,9 @@ nav a.valittu {
   h1 {
     font-size: 38px;
   }
+}
+
+/* Kirjaudu-napin tekstin väri tummassa teemassa */
+body.dark-theme .nappi {
+  color: #121a15;
 }
