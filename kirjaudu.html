@@ -24,5 +24,11 @@
 
     <p>Ei vielä tunnusta? <a href="rekisterointi.html">Rekisteröidy</a></p>
   </main>
+  <script>
+  // Säilytetään käyttäjän valitsema teema
+  if (localStorage.getItem("teema") === "tumma") {
+    document.body.classList.add("dark-theme");
+  }
+</script>
 </body>
 </html>

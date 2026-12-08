@@ -339,3 +339,8 @@ nav a.valittu {
     font-size: 38px;
   }
 }
+
+/* Kirjaudu-napin tekstin väri tummassa teemassa */
+body.dark-theme .nappi {
+  color: #121a15;
+}
