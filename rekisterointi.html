@@ -38,5 +38,11 @@
 
     <p>Onko sinulla jo tunnus? <a href="/kirjaudu">Kirjaudu</a></p>
   </main>
+   <script>
+  // Säilytetään käyttäjän valitsema teema
+  if (localStorage.getItem("teema") === "tumma") {
+    document.body.classList.add("dark-theme");
+  }
+</script>
 </body>
 </html>
