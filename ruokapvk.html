@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treenit - Vire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <p class="logo">Vire</p>
+    <a href="login.html">Kirjaudu ulos</a>
+  </header>
+
+  <main>
+    <h1>Ruokapäiväkirja</h1>
+    <p class="harmaa">Hyvää energiaa päivääsi.</p>
+
+
+    <div class="kortti energia">
+      <div class="kortti otsikko">Päivän energia</div>  
+    
+      <div class="mainstats">
+        <div class="otetutkalorit">
+          <span class="numero">1650</span>
+          <span class="tavoitenumero">/2200 kcal</span>
+       </div>
+
+      </div class="remaining">
+         <span class="remaining-kcal">550 kcal</span>
+         <span class="text-remaining">jäljellä</span>
+      </div>
+    </div>
+
+    <div class="edistyspalkki-tausta paapalkki">
+      <div class="edistyspalkki-vari" style="width:75%;"></div>
+    </div>
+
+    <div class="minipalkki"></div>
+    
+      <div class="mini-item">
+        <div class="miniotsikko">Proteiini</div>
+        <div class="miniarvo">105 / 130 g</div>
+        <div class="edistyspalkki-vari" style="width: 81%;"></div>
+      </div>
+    </div>
+
+  
+
+    <h2>Päivän ateriat</h2>
+
+    <div class="kortti">
+      <h3>Aamupala</h3>
+      <p class="harmaa">8.00</p>
+      <p>Kaurapuuro, marjat ja jogurtti</p>
+      <p class="harmaa">420 kcal</p>
+      <form action="#" method="post">
+        <button type="submit" class="poista" onclick="return confirm('Haluatko varmasti poistaa aterian?')">Poista</button>
+      </form>
+    </div>
+
+    <div class="kortti">
+      <h3>Lounas</h3>
+      <p class="harmaa">12.00</p>
+      <p>Kana-riisikulho ja kasviksia</p>
+      <p class="harmaa">680 kcal</p>
+      <form action="#" method="post">
+        <button type="submit" class="poista" onclick="return confirm('Haluatko varmasti poistaa aterian?')">Poista</button>
+      </form>
+    </div>
+
+    <div class="kortti">
+      <h3>Välipala</h3>
+      <p class="harmaa">15.00</p>
+      <p>Rahka, banaani ja pähkinät</p>
+      <p class="harmaa"> 550 kcal</p>
+      <form action="#" method="post">
+        <button type="submit" class="poista" onclick="return confirm('Haluatko varmasti poistaa aterian?')">Poista</button>
+      </form>
+    </div>
+  </main>
+
+  <nav>
+    <a href="index.html">Etusivu</a>
+    <a href="treenit.html">Treenit</a>
+    <a href="viikko.html">Viikko</a>
+    <a href="ruokapvk.html" class="valittu">Ruokapäiväkirja</a> 
+  </nav>
+</body>
+</html>

@@ -333,3 +333,107 @@ footer {
 .logo a {
   text-decoration: none;
 }
+
+/* Ruokapäiväkirja tyylit */
+
+.energia {
+  background-color: #203125;
+  color: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+}
+
+.otsikko {
+  color: #a9c78b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+
+}
+
+.mainstats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+}
+
+.otetutkalorit {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.numero {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tavoitenumero {
+  color: #8b9d90;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.remaining {
+  background-color: #314336;
+  padding: 12px 18px;
+  border-radius: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.remaining-kcal {
+  color: #c5e898;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.text-remaining {
+  color: #d0dcd3;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.edistyspalkki-tausta {
+  background-color: #36493b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.paapalkki {
+  height: 10px;
+  margin-bottom: 28px;
+}
+
+.edistyspalkki-vari {
+  background-color: #c5e898;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.minipalkki {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.miniotsikko {
+  color: #8b9d90;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.miniarvo {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
