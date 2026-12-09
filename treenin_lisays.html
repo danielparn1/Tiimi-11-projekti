@@ -16,7 +16,7 @@
     <a href="treenit.html">&larr; Takaisin</a>
     <h1>Uusi treeni</h1>
 
-    <form class="kortti" action="treenit.html" method="post">
+    <form class="kortti" action="/treenin_lisays" method="post">
       <label for="paivamaara">Päivämäärä</label>
       <input type="date" id="paivamaara" name="paivamaara" required>
 
@@ -43,6 +43,10 @@
 
       <label for="maksimisyke">Maksimisyke (valinnainen)</label>
       <input type="number" id="maksimisyke" name="maksimisyke" min="30" max="230">
+
+      {% if virhe %}
+        <p class="virhe">Tallennus epäonnistui!</p>
+      {% endif %}
 
       <button type="submit" class="nappi">Tallenna treeni</button>
     </form>
