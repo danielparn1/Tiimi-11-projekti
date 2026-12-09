@@ -9,7 +9,7 @@
 <body>
   <header>
     <p class="logo">Vire</p>
-    <a href="logout.html">Kirjaudu ulos</a>
+    <a href="index.html">Kirjaudu ulos</a>
   </header>
 
   <main>
@@ -61,9 +61,16 @@
   </main>
 
   <nav>
-    <a href="index.html">Etusivu</a>
+   
     <a href="treenit.html">Treenit</a>
     <a href="viikko.html" class="valittu">Viikko</a>
+    <a href="ruokapvk.html">Ruokapäiväkirja</a>
   </nav>
+   <script>
+  // Säilytetään käyttäjän valitsema teema
+  if (localStorage.getItem("teema") === "tumma") {
+    document.body.classList.add("dark-theme");
+  }
+</script>
 </body>
 </html>
