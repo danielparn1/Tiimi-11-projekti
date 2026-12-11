@@ -9,7 +9,7 @@
 <body>
   <header>
     <p class="logo">Vire</p>
-    <a href="/index.html">Kirjaudu ulos</a>
+    <a href="/index">Kirjaudu ulos</a>
   </header>
 
   <main>
@@ -27,6 +27,13 @@
         {% if treeni.kuvaus %}
           <p>{{ treeni.kuvaus }}</p>
         {% endif %}
+        {% if treeni.keskisyke or treeni.maksimisyke %}
+          <p class="harmaa">
+            {% if treeni.keskisyke %}Keskisyke {{ treeni.keskisyke }} bpm{% endif %}
+            {% if treeni.keskisyke and treeni.maksimisyke %} · {% endif %}
+            {% if treeni.maksimisyke %}Maksimisyke {{ treeni.maksimisyke }} bpm{% endif %}
+          </p>
+        {% endif %}
       </div>
     {% else %}
       <p class="harmaa">Et ole vielä lisännyt treenejä.</p>
@@ -36,7 +43,7 @@
 
   <nav>
     <a href="/treenit" class="valittu">Treenit</a>
-    <a href="/viikko.html">Viikko</a>
+    <a href="/viikko">Viikko</a>
     <a href="/ruokapaivakirja">Ruokapäiväkirja</a>
   </nav>
    <script>
