@@ -4,34 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Viikko - Vire</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <header>
     <p class="logo">Vire</p>
-    <a href="index.html">Kirjaudu ulos</a>
+    <a href="/index">Kirjaudu ulos</a>
   </header>
 
   <main>
     <h1>Viikkoyhteenveto</h1>
-    <p class="harmaa">Viikko 46 (9.11. - 15.11.)</p>
+    <p class="harmaa">Viikko {{ viikko_nro }} ({{ alku }} - {{ loppu }})</p>
 
     <div class="kortti tumma">
       <p class="pieni">TÄMÄ VIIKKO</p>
-      <p class="iso">2 h 15 min</p>
-      <p>3 treeniä</p>
+      <p class="iso">{{ minuutit // 60 }} h {{ minuutit % 60 }} min</p>
+      {% if treeneja == 1 %}
+        <p>1 treeni</p>
+      {% else %}
+        <p>{{ treeneja }} treeniä</p>
+      {% endif %}
     </div>
 
     <div class="kortti">
       <h2>Treeniminuutit</h2>
       <div class="pylvaat">
-        <div class="pylvas"><div class="tayte" style="height: 0%"></div><span>Ma</span></div>
-        <div class="pylvas"><div class="tayte" style="height: 35%"></div><span>Ti</span></div>
-        <div class="pylvas"><div class="tayte" style="height: 100%"></div><span>Ke</span></div>
-        <div class="pylvas"><div class="tayte" style="height: 0%"></div><span>To</span></div>
-        <div class="pylvas"><div class="tayte" style="height: 0%"></div><span>Pe</span></div>
-        <div class="pylvas"><div class="tayte" style="height: 0%"></div><span>La</span></div>
-        <div class="pylvas"><div class="tayte" style="height: 0%"></div><span>Su</span></div>
+        {% for paiva in paivat %}
+          <div class="pylvas"><div class="tayte" style="height: {{ paiva.korkeus }}%"></div><span>{{ paiva.nimi }}</span></div>
+        {% endfor %}
       </div>
     </div>
 
@@ -42,29 +42,24 @@
         <th>Treeni</th>
         <th>Kesto</th>
       </tr>
-      <tr>
-        <td>Ti 10.11.</td>
-        <td>Juoksu</td>
-        <td>35 min</td>
-      </tr>
-      <tr>
-        <td>Ke 11.11.</td>
-        <td>Kuntosali</td>
-        <td>50 min</td>
-      </tr>
-      <tr>
-        <td>Ke 11.11.</td>
-        <td>Kävely</td>
-        <td>50 min</td>
-      </tr>
+      {% for treeni in viikon_treenit %}
+        <tr>
+          <td>{{ treeni.paiva }}</td>
+          <td>{{ treeni.treenityyppi }}</td>
+          <td>{{ treeni.kesto }} min</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="3">Ei treenejä tällä viikolla.</td>
+        </tr>
+      {% endfor %}
     </table>
   </main>
 
   <nav>
-   
-    <a href="treenit.html">Treenit</a>
-    <a href="viikko.html" class="valittu">Viikko</a>
-    <a href="ruokapvk.html">Ruokapäiväkirja</a>
+    <a href="/treenit">Treenit</a>
+    <a href="/viikko" class="valittu">Viikko</a>
+    <a href="/ruokapaivakirja">Ruokapäiväkirja</a>
   </nav>
    <script>
   // Säilytetään käyttäjän valitsema teema
