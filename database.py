@@ -80,7 +80,19 @@ def save_workout(user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, ma
             VALUES (?, ?, ?, ?, ?, ?, ?)""",
             (user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, maksimisyke)
         )
+        conn.commit()
+        return True
+    except sqlite3.IntegrityError:
+        return False
+    finally:
+        conn.close()
 
+
+
+
+
+
+#Tietokannan testailua terminaalissa:
 # Rekisteröinti
 def register():
     username = input("Käyttäjätunnus: ").strip()
