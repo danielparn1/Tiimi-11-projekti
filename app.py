@@ -65,7 +65,10 @@ def etusivulle():
     if request.method == 'GET':
         return render_template('index.html')
 
-
+@app.route('/uloskirjautuminen')
+def kirjaudu_ulos():
+    session.clear()
+    return redirect(url_for('kirjautuminen'))
 
 
 
