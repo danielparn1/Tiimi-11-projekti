@@ -18,7 +18,19 @@ def create_database():
             password_hash BLOB NOT NULL
         )
     """)
-
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS workouts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            paivamaara TEXT NOT NULL,
+            treenityyppi TEXT NOT NULL,
+            kesto INTEGER NOT NULL,
+            kuvaus TEXT,
+            keskisyke INTEGER,
+            maksimisyke INTEGER,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
     conn.commit()
     conn.close()
 
@@ -60,6 +72,14 @@ def check_user(username, password):
     finally:
         conn.close()
 
+def save_workout(user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, maksimisyke):
+    conn = sqlite3.connect(DATABASE)
+    try:
+        conn.execute(
+            """INSERT INTO workouts (user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, maksimisyke)
+            VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, maksimisyke)
+        )
 
 # Rekisteröinti
 def register():
