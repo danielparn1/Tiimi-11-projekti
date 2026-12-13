@@ -1,6 +1,6 @@
 
 from flask import Flask, request, render_template, session, redirect, url_for
-from database import create_database, save_user, check_user
+from database import create_database, save_user, check_user, save_workout, show_workout
 import secrets
 from dotenv import load_dotenv
 import os
@@ -33,11 +33,13 @@ def rekisterointi():
             #Jos salasanat ei täsmää, käyttäjä saa virheilmoituksen
             return render_template('rekisterointi.html', 
             kayttajatunnus = kayttajatunnus,
+            sahkoposti = sahkoposti,
             virhe = "Salasanat eivät täsmää!")
         onnistui = save_user(kayttajatunnus, sahkoposti, salasana)
         if not onnistui:
             return render_template('rekisterointi.html',
             kayttajatunnus = kayttajatunnus,
+            sahkoposti = sahkoposti,
             virhe = "Käyttäjätunnus tai sähköposti on jo rekisteröity!")
         else:
             return render_template('rekisterointi.html',
@@ -56,14 +58,40 @@ def kirjautuminen():
             virhe = True)
         else:
             session["user_id"] = onnistui
-            return redirect(url_for('etusivulle'))
+            return redirect(url_for('treenin_lisaaminen'))
 
-@app.route('/index', methods = ['GET'])
-def etusivulle():
+@app.route('/treenin_lisays', methods = ['GET', 'POST'])
+def treenin_lisaaminen():
+#Tarkistaa onko käyttäjä kirjautuneena
     if "user_id" not in session:
         return redirect(url_for('kirjautuminen'))
     if request.method == 'GET':
-        return render_template('index.html')
+        return render_template('treenin_lisays.html')
+    else:
+        paivamaara = request.form["paivamaara"]
+        treenityyppi = request.form["treenityyppi"]
+        kesto = request.form["kesto"]
+        kuvaus = request.form["kuvaus"]
+        keskisyke = request.form["keskisyke"]
+        maksimisyke = request.form["maksimisyke"]
+        user_id = session["user_id"]
+        tallennus = save_workout(user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, maksimisyke)
+        if not tallennus:
+            return render_template('treenin_lisays.html',
+            virhe = True)
+        else:
+            return redirect(url_for('treenit'))
+
+@app.route('/treenit', methods = ['GET'])
+def treenit():
+    if "user_id" not in session:
+        return redirect(url_for('kirjautuminen'))
+    user_id = session["user_id"]
+    treenit = show_workout(user_id)
+    return render_template('treenit.html',
+    treenit = treenit)
+    
+    
 
 
 

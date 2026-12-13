@@ -14,10 +14,10 @@
 
     <form action="/rekisterointi" method="post">
       <label for="kayttajatunnus">Käyttäjätunnus</label>
-      <input type="text" id="kayttajatunnus" name="kayttajatunnus" required>
+      <input type="text" id="kayttajatunnus" name="kayttajatunnus" value="{{kayttajatunnus}}" required>
 
       <label for="sahkoposti">Sähköposti</label>
-      <input type="email" id="sahkoposti" name="sahkoposti" autocomplete="email" required>
+      <input type="email" id="sahkoposti" name="sahkoposti" autocomplete="email" value="{{sahkoposti}}" required>
 
       <label for="salasana">Salasana (vähintään 8 merkkiä)</label>
       <input type="password" id="salasana" name="salasana" minlength="8" required>
