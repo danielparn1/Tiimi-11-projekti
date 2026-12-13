@@ -1,3 +1,5 @@
+Vire on sovellus johon voit kirjata treenisi ja ruokailusi. Voit myös nähdä yhteenvedot viikosta.
+
 Projektin käyttöönotto
 
 Lataa projekti GitHubista omalle koneellesi:

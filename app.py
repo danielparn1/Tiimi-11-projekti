@@ -93,7 +93,10 @@ def treenit():
     
     
 
-
+@app.route('/uloskirjautuminen')
+def kirjaudu_ulos():
+    session.clear()
+    return redirect(url_for('kirjautuminen'))
 
 
 
