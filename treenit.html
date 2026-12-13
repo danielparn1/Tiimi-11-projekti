@@ -34,6 +34,9 @@
             {% if treeni.maksimisyke %}Maksimisyke {{ treeni.maksimisyke }} bpm{% endif %}
           </p>
         {% endif %}
+        <form action="/treenit/{{ treeni.id }}/poista" method="post" onsubmit="return confirm('Haluatko varmasti poistaa treenin?')">
+          <button type="submit" class="poista">Poista</button>
+        </form>
       </div>
     {% else %}
       <p class="harmaa">Et ole vielä lisännyt treenejä.</p>
