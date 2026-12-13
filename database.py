@@ -72,6 +72,7 @@ def check_user(username, password):
     finally:
         conn.close()
 
+#Treenitietojen tallentaminen
 def save_workout(user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, maksimisyke):
     conn = sqlite3.connect(DATABASE)
     try:
@@ -80,7 +81,33 @@ def save_workout(user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, ma
             VALUES (?, ?, ?, ?, ?, ?, ?)""",
             (user_id, paivamaara, treenityyppi, kesto, kuvaus, keskisyke, maksimisyke)
         )
+        conn.commit()
+        return True
+    except sqlite3.IntegrityError:
+        return False
+    finally:
+        conn.close()
 
+#Treenien näyttäminen treenit-sivulla
+def show_workout(user_id):
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    try:
+        cursor = conn.execute(
+            "SELECT * FROM workouts WHERE user_id = ?", (user_id,)
+        )
+        treenit = cursor.fetchall()
+    finally:
+        conn.close()
+    return treenit
+
+
+
+
+
+
+
+#Tietokannan testailua terminaalissa:
 # Rekisteröinti
 def register():
     username = input("Käyttäjätunnus: ").strip()
