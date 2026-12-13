@@ -4,6 +4,7 @@ from database import create_database, save_user, check_user, save_workout, show_
 import secrets
 from dotenv import load_dotenv
 import os
+from datetime import date, timedelta
 
 #Ladataan .env-tiedoston ympäristömuuttujat Pythonin käyttöön
 load_dotenv()
@@ -92,11 +93,64 @@ def treenit():
     treenit = treenit)
     
     
+@app.route('/viikko')
+def viikkotreenit():
+    if "user_id" not in session:
+        return redirect(url_for('kirjautuminen'))
+    user_id = session["user_id"]
+    treenit = show_workout(user_id)
+    tanaan = date.today()
+    #laskee kuluvan viikon maanantain
+    alku = tanaan-timedelta(days=tanaan.weekday())
+    #muuntaa päivämäärän tekstimuotoon
+    alku_teksti = alku.isoformat()
+    #laskee kuluvan viikon sunnuntain
+    loppu = alku+timedelta(days=6)
+    loppu_teksti = loppu.isoformat()
+    viikko = tanaan.isocalendar()[1]
+    viikon_treenit = []
+    for treeni in treenit:
+        if alku_teksti <= treeni["paivamaara"] and loppu_teksti >= treeni["paivamaara"]:
+            viikon_treenit.append(treeni)
+    minuutit = sum(treeni["kesto"] for treeni in viikon_treenit)
+    treeneja = len(viikon_treenit)
+    paivien_nimet = ["Ma", "Ti", "Ke", "To", "Pe", "La", "Su"]
+    paivat = []
+    for numero, paiva in enumerate(paivien_nimet):
+        paivan_paivamaara = alku + timedelta(days=numero)
+        paivan_minuutit = 0
+        for treeni in viikon_treenit:
+            if paivan_paivamaara.isoformat() == treeni["paivamaara"]:
+                paivan_minuutit += treeni["kesto"]
+        paivat.append({"nimi": paiva, "korkeus": paivan_minuutit})
+    maksimi = max(paiva["korkeus"] for paiva in paivat)
+    if maksimi > 0:
+        for paiva in paivat:
+            paiva["korkeus"] = paiva["korkeus"] / maksimi * 100
+    else:
+        for paiva in paivat:
+            paiva["korkeus"] = 0
+    return render_template('viikko.html',
+    viikko_nro=viikko,
+    alku=alku,
+    loppu=loppu,
+    minuutit=minuutit,
+    treeneja=treeneja,
+    paivat=paivat,
+    viikon_treenit=viikon_treenit)
+
+    
+
+    
+
+
 
 @app.route('/uloskirjautuminen')
 def kirjaudu_ulos():
     session.clear()
     return redirect(url_for('kirjautuminen'))
+
+
 
 
 
