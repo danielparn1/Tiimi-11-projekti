@@ -102,6 +102,8 @@ def poista_treeni(treeni_id):
 
 @app.route('/ruokapvk', methods = ['GET'])
 def ruokapvk():
+    if "user_id" not in session:
+        return redirect(url_for('kirjautuminen'))
     return render_template('ruokapvk.html')
 
 @app.route('/viikko')
