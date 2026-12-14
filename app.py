@@ -100,6 +100,9 @@ def poista_treeni(treeni_id):
     delete_workout(treeni_id, user_id)
     return redirect(url_for('treenit'))
 
+@app.route('/ruokapvk', methods = ['GET'])
+def ruokapvk():
+    return render_template('ruokapvk.html')
 
 @app.route('/viikko')
 def viikkotreenit():
