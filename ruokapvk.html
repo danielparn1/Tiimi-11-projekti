@@ -51,9 +51,15 @@
 
     <div class="kortti">
       <h3>Aamupala</h3>
-      <p class="harmaa">8.00</p>
-      <p>Kaurapuuro, marjat ja jogurtti</p>
-      <p class="harmaa">420 kcal</p>
+      <label for="aika">Kellonaika:</label>
+      <input type="time" id="aika" name="aika" required>
+      <label for="ateria">Ateria:</label>
+      <input type="text" id="ateria" name="ateria" required>
+      <label for="kalorit">Kalorit (kcal):</label>
+      <input type="number" id="kalorit" name="kalorit" required>
+      
+      <button type="submit">Tallenna</button>
+    
       <form action="#" method="post">
         <button type="submit" class="poista" onclick="return confirm('Haluatko varmasti poistaa aterian?')">Poista</button>
       </form>
@@ -61,9 +67,13 @@
 
     <div class="kortti">
       <h3>Lounas</h3>
-      <p class="harmaa">12.00</p>
-      <p>Kana-riisikulho ja kasviksia</p>
-      <p class="harmaa">680 kcal</p>
+      <label for="aika">Kellonaika:</label>
+      <input type="time" id="aika" name="aika" required>
+      <label for="ateria">Ateria:</label>
+      <input type="text" id="ateria" name="ateria" required>
+      <label for="kalorit">Kalorit (kcal):</label>
+      <input type="number" id="kalorit" name="kalorit" required>
+      <button type="submit">Tallenna</button>
       <form action="#" method="post">
         <button type="submit" class="poista" onclick="return confirm('Haluatko varmasti poistaa aterian?')">Poista</button>
       </form>
@@ -71,9 +81,15 @@
 
     <div class="kortti">
       <h3>Välipala</h3>
-      <p class="harmaa">15.00</p>
-      <p>Rahka, banaani ja pähkinät</p>
-      <p class="harmaa"> 550 kcal</p>
+      <label for="aika">Kellonaika:</label>
+      <input type="time" id="aika" name="aika" required>
+      <label for="ateria">Ateria:</label>
+      <input type="text" id="ateria" name="ateria" required>
+      <label for="kalorit">Kalorit (kcal):</label>
+      <input type="number" id="kalorit" name="kalorit" required>
+      <button type="submit">Tallenna</button>
+      
+      
       <form action="#" method="post">
         <button type="submit" class="poista" onclick="return confirm('Haluatko varmasti poistaa aterian?')">Poista</button>
       </form>
