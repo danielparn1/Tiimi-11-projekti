@@ -150,7 +150,9 @@ def viikkotreenit():
     paivat=paivat,
     viikon_treenit=viikon_treenit)
 
-
+@app.route('/index', methods = ['GET'])
+def etusivu():
+    return render_template('index.html')
 
 @app.route('/uloskirjautuminen')
 def kirjaudu_ulos():
