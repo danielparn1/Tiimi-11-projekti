@@ -1,6 +1,6 @@
 
 from flask import Flask, request, render_template, session, redirect, url_for
-from database import create_database, save_user, check_user, save_workout, show_workout
+from database import create_database, save_user, check_user, save_workout, show_workout, delete_workout
 import secrets
 from dotenv import load_dotenv
 import os
@@ -91,8 +91,16 @@ def treenit():
     treenit = show_workout(user_id)
     return render_template('treenit.html',
     treenit = treenit)
-    
-    
+
+@app.route('/treenit/<int:treeni_id>/poista', methods = ['POST'])
+def poista_treeni(treeni_id):
+    if "user_id" not in session:
+        return redirect(url_for('kirjautuminen'))
+    user_id = session["user_id"]
+    delete_workout(treeni_id, user_id)
+    return redirect(url_for('treenit'))
+
+
 @app.route('/viikko')
 def viikkotreenit():
     if "user_id" not in session:
@@ -138,10 +146,6 @@ def viikkotreenit():
     treeneja=treeneja,
     paivat=paivat,
     viikon_treenit=viikon_treenit)
-
-    
-
-    
 
 
 
