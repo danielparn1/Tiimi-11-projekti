@@ -101,6 +101,21 @@ def show_workout(user_id):
         conn.close()
     return treenit
 
+#treenin poistaminen
+def delete_workout(id, user_id):
+    conn = sqlite3.connect(DATABASE)
+    try:
+        tulos = conn.execute(
+            "DELETE FROM workouts WHERE id = ? AND user_id = ?", (id, user_id,)
+        )
+        conn.commit()
+        if tulos.rowcount == 1:
+            return True
+        else:
+            return False
+    finally:
+        conn.close()
+
 
 
 
