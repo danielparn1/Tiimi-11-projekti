@@ -21,6 +21,6 @@ SECRET_KEY=tähän oma avain
 Käynnistä sovellus komennolla:
 python app.py
 
-Sovellus avautuu osoitteessa http://127.0.0.1:5000.
+Sovellus avautuu osoitteessa http://127.0.0.1:5000/index
 
 Huomio: Älä lisää .env-tiedostoa GitHubiin tai jaa sen sisältämää salaista avainta.
